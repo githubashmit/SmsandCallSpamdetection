@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from pydantic import BaseModel
 import joblib
 import numpy as np
+import uvicorn
 
 # ------------------ Load models ------------------
 call_model = joblib.load("call_spam_model.pkl")
@@ -53,3 +54,6 @@ def predict_sms(features: SMSFeatures):
         "spam_prob": round(float(prob), 3),
         "label": "spam" if prob > 0.5 else "ham"
     }
+
+if __name__ == "__main__":
+    uvicorn.run("main:app",host="0.0.0.0",port=10000)
